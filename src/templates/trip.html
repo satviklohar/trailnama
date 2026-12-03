@@ -1,0 +1,95 @@
+  <section class="page-hero trip-hero theme-{{=theme}}">
+    <div class="th-bg" aria-hidden="true" style="background-image:url('{{=hero_bg}}')"></div>
+    <div class="wrap th-grid">
+      <div class="ph-inner th-copy">
+        {{=crumbs}}
+        <p class="th-pill"><span class="pill">{{=pill}}</span></p>
+        <h1>{{=name}}</h1>
+        <p class="th-tag">{{=tagline}}</p>
+        <div class="th-cta">
+          <a class="btn" href="{{=wa_dates}}" target="_blank" rel="noopener">Ask for next dates</a>
+          <a class="btn btn-glass" href="#overview">See the plan</a>
+        </div>
+      </div>
+      <figure class="th-photo">{{=hero_img}}</figure>
+    </div>
+    <div class="wrap">
+      <dl class="th-facts glass">{{=facts}}</dl>
+    </div>
+  </section>
+
+  <section class="section trip-overview" id="overview">
+    <div class="wrap overview-grid">
+      <div class="overview-main">
+        <p class="eyebrow">Overview</p>
+        <h2>{{=short}}</h2>
+        <div class="prose">{{=intro}}</div>
+
+        <h3 class="mini-head">What you'll love</h3>
+        <ol class="highlights">{{=highlights}}</ol>
+      </div>
+
+      <aside class="book-card" aria-label="Book this trip">
+        <p class="book-label">Price</p>
+        <p class="book-price">{{=price}}</p>
+        <p class="book-note">You get the full itinerary, inclusions and price in writing before you pay.</p>
+        <a class="btn" href="{{=wa_price}}" target="_blank" rel="noopener">Get price and dates</a>
+        <a class="btn btn-outline" href="{{=enquire}}">Send an enquiry</a>
+        <div class="book-host">
+          <img src="{{R}}assets/team/founder.jpg" alt="" width="44" height="44" loading="lazy">
+          <p><strong>Questions first?</strong><span>Chat with Harsh on WhatsApp.</span></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap day-grid">
+      <div>
+        <p class="eyebrow">On the trip</p>
+        <h2>What a typical day looks like</h2>
+        <p class="sub">Every route is different, so your exact plan comes with your itinerary. This is the usual rhythm.</p>
+      </div>
+      <ol class="day-line">{{=day}}</ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">The details</p><h2>Before you book</h2></div></div>
+      <div class="detail-grid">
+        <div class="detail-card yes"><h3>Included</h3><ul class="ticks">{{=included}}</ul></div>
+        <div class="detail-card no"><h3>Not included</h3><ul class="crosses">{{=excluded}}</ul></div>
+        <div class="detail-card"><h3>Good for</h3><ul class="dots">{{=good_for}}</ul></div>
+        <div class="detail-card"><h3>What to pack</h3><ul class="dots">{{=pack}}</ul><a class="link" href="{{R}}blog/weekend-trek-packing-list/">Full packing guide <span aria-hidden="true">→</span></a></div>
+      </div>
+      <p class="fine">Inclusions for your departure are confirmed in writing with your quote.</p>
+    </div>
+  </section>
+
+  <section class="section alt trip-photos">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Photos</p><h2>From the trail</h2></div><a class="link" href="{{R}}gallery/">Open the gallery <span aria-hidden="true">→</span></a></div>
+      <div class="gallery gallery-3" data-lb-group>
+        {{=gallery}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <p class="eyebrow">Questions</p>
+      <h2>About this trip</h2>
+{{=faqs}}
+      <p class="faq-more">More answers on our <a class="link" href="{{R}}faq/">FAQ page <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Keep exploring</p><h2>Other trips</h2></div><a class="link" href="{{R}}trips/">All trips <span aria-hidden="true">→</span></a></div>
+      <div class="cards cards-3">
+{{=related}}
+      </div>
+    </div>
+  </section>

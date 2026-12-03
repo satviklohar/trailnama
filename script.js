@@ -14,18 +14,35 @@ if (location.protocol === "file:") {
   });
 }
 
-/* ---------- home hero: the walker dot follows the drawn trail line exactly ---------- */
-const walkPath = $(".walked");
-const walker = $(".walker");
-if (walkPath && walker && walkPath.getAnimations) {
-  const len = walkPath.getTotalLength();
-  const place = p => { const pt = walkPath.getPointAtLength(p * len); walker.setAttribute("transform", `translate(${pt.x} ${pt.y})`); };
-  (function step() {
-    const anim = walkPath.getAnimations().find(x => x.animationName === "draw");
-    if (!anim) return place(1);
-    place(Math.min(Math.max(((anim.currentTime || 0) - 3000) / 6000, 0), 1));
-    if (anim.playState !== "finished") requestAnimationFrame(step);
-  })();
+/* ---------- home hero: background video (poster first, video once the page has loaded) ---------- */
+const heroVideo = $(".hero-video");
+if (heroVideo) {
+  const toggle = $(".video-toggle");
+  const conn = navigator.connection || {};
+  const lite = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
+  let userPaused = false;
+  const setBtn = playing => {
+    toggle.classList.toggle("paused", !playing);
+    toggle.setAttribute("aria-label", playing ? "Pause background video" : "Play background video");
+  };
+  if (!reduce && !lite) {
+    const start = () => {
+      heroVideo.src = innerWidth < 700 && heroVideo.dataset.srcSmall && conn.effectiveType === "3g" ? heroVideo.dataset.srcSmall : heroVideo.dataset.src;
+      heroVideo.addEventListener("playing", () => { heroVideo.classList.add("on"); toggle.hidden = false; setBtn(true); }, { once: true });
+      heroVideo.play().catch(() => {});
+    };
+    if (document.readyState === "complete") setTimeout(start, 200); else addEventListener("load", () => setTimeout(start, 200), { once: true });
+    toggle.addEventListener("click", () => {
+      userPaused = !heroVideo.paused;
+      if (heroVideo.paused) heroVideo.play().catch(() => {}); else heroVideo.pause();
+      setBtn(!heroVideo.paused);
+    });
+    // rest the video while it is off screen
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => {
+      if (!heroVideo.src) return;
+      if (e.isIntersecting && !userPaused) heroVideo.play().catch(() => {}); else heroVideo.pause();
+    })).observe(heroVideo);
+  }
 }
 
 /* ---------- contact banner: the jeep drives the road to the destination pin ---------- */
@@ -128,6 +145,90 @@ if (planner) {
   });
 }
 
+/* ---------- back to top: the footer link and the floating button ---------- */
+const topTarget = document.getElementById("top");
+document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  if (topTarget) topTarget.focus({ preventScroll: true });
+  history.replaceState(null, "", location.pathname + location.search);
+}));
+
+/* ---------- lightbox: any [data-lb] photo inside a [data-lb-group]; arrows, keys and swipe ---------- */
+const lb = $("#lightbox");
+if (lb) {
+  const stage = lb.querySelector(".lb-stage");
+  let items = [], cur = 0, opener = null;
+  const showAt = i => {
+    cur = (i + items.length) % items.length;
+    const b = items[cur], img = b.querySelector("img");
+    stage.innerHTML = `<img src="${img.currentSrc || img.src}" alt="${img.alt.replace(/"/g, "&quot;")}"><p>${b.dataset.cap || ""}<span>${cur + 1} / ${items.length}</span></p>`;
+    if (lb.hidden) {
+      opener = document.activeElement;
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => lb.classList.add("open"));
+      lb.querySelector(".lb-close").focus();
+    }
+  };
+  const close = () => {
+    lb.classList.remove("open");
+    lb.hidden = true; stage.innerHTML = ""; document.body.style.overflow = "";
+    if (opener) opener.focus();
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-lb]");
+    if (!b) return;
+    const group = b.closest("[data-lb-group]") || document;
+    items = [...group.querySelectorAll("[data-lb]")].filter(x => !x.hidden);
+    showAt(items.indexOf(b));
+  });
+  lb.querySelector(".lb-close").onclick = close;
+  lb.querySelector(".lb-prev").onclick = () => showAt(cur - 1);
+  lb.querySelector(".lb-next").onclick = () => showAt(cur + 1);
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  addEventListener("keydown", e => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") showAt(cur - 1);
+    if (e.key === "ArrowRight") showAt(cur + 1);
+    if (e.key === "Tab") { // keep focus inside the viewer
+      const f = [...lb.querySelectorAll("button")];
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  let x0 = null;
+  lb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) showAt(cur + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+}
+
+/* ---------- gallery page: filter chips ---------- */
+const gchips = document.querySelectorAll(".chip[data-gfilter]");
+gchips.forEach(chip => chip.addEventListener("click", () => {
+  gchips.forEach(c => { c.classList.toggle("active", c === chip); c.setAttribute("aria-pressed", c === chip); });
+  const f = chip.dataset.gfilter;
+  let shown = 0;
+  document.querySelectorAll("#gallery-grid .g-item").forEach(g => {
+    const on = f === "all" || g.dataset.tags.split(" ").includes(f);
+    g.hidden = !on; if (on) shown++;
+    if (on && !reduce && g.animate) g.animate([{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: "cubic-bezier(.22,1,.36,1)" });
+  });
+  const empty = $(".gallery-empty");
+  if (empty) empty.hidden = shown > 0;
+}));
+
+/* ---------- blog: copy link ---------- */
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+  const done = () => { b.classList.add("copied"); b.setAttribute("aria-label", "Link copied"); setTimeout(() => { b.classList.remove("copied"); b.setAttribute("aria-label", "Copy link"); }, 1800); };
+  if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, () => {}); else done();
+}));
+
 /* ---------- trips page: filter chips ---------- */
 const chips = document.querySelectorAll(".chip[data-filter]");
 chips.forEach(chip => chip.addEventListener("click", () => {
@@ -141,8 +242,10 @@ const nav = $(".nav");
 const bar = $(".progress i");
 const altEl = $("#alt");
 const altLabel = $("#alt-label");
+const toTop = $(".to-top");
+const homeHero = $(".hero");
 const heroEl = $(".hero") || $(".page-hero");
-const layers = [[".m1", 0.07], [".m2", 0.13], [".sun", 0.2]].map(([s, k]) => [heroEl && heroEl.querySelector(s), k]);
+const layers = [[".m1", 0.07], [".m2", 0.13], [".sun", 0.2], [".th-bg", 0.25], [".ph-collage", 0.12]].map(([s, k]) => [heroEl && heroEl.querySelector(s), k]);
 const stages = [[0, "Base camp"], [0.2, "Forest trail"], [0.4, "Tree line"], [0.6, "High ridge"], [0.8, "Snow line"], [0.97, "Summit!"]];
 const SUMMIT = 5364; // just for fun, not a real peak
 let ticking = false, lastY = scrollY, idle;
@@ -159,6 +262,8 @@ function onScroll() {
   nav.classList.toggle("scrolled", y > 20);
   document.body.classList.toggle("floats", y > 240);
   if (bar) bar.style.transform = `scaleX(${p})`;
+  if (toTop) { toTop.classList.toggle("show", y > 700); toTop.style.setProperty("--p", p.toFixed(4)); }
+  if (homeHero && !reduce) homeHero.style.setProperty("--hero-p", Math.min(y / homeHero.offsetHeight, 1).toFixed(4));
   if (altEl) {
     altEl.textContent = Math.round(p * SUMMIT).toLocaleString("en-IN");
     altLabel.textContent = stages.filter(s => p >= s[0]).pop()[1];
@@ -183,7 +288,7 @@ if ("IntersectionObserver" in window) {
 /* ---------- pause banner animations while they are off screen (smoother scrolling, less battery) ---------- */
 if ("IntersectionObserver" in window) {
   const rest = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-offscreen", !e.isIntersecting)));
-  document.querySelectorAll(".hero, .page-hero").forEach(el => rest.observe(el));
+  document.querySelectorAll(".hero, .page-hero, .marquee").forEach(el => rest.observe(el));
 }
 
 /* ---------- founder card ---------- */

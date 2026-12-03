@@ -1,4 +1,11 @@
 <footer class="footer">
+  <div class="foot-cta wrap">
+    <div>
+      <p class="foot-big">Ready when <em>you</em> are.</p>
+      <p class="foot-sub">Not sure where to go? Tell us your dates and group size, and we will suggest a plan.</p>
+    </div>
+    <a class="btn btn-light" href="https://wa.me/918003742763?text=Hi%20Trailnama%20Adventures%2C%20I%27d%20like%20to%20plan%20a%20trip." target="_blank" rel="noopener">Plan a trip on WhatsApp</a>
+  </div>
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <img src="{{R}}assets/logo-crop.jpeg" alt="Trailnama Adventures" width="70" height="61" loading="lazy">
@@ -10,35 +17,34 @@
       </div>
     </div>
     <div>
-      <h3>Pages</h3>
+      <h3>Explore</h3>
       <ul>
-        <li><a href="{{R}}">Home</a></li>
-        <li><a href="{{R}}trips/">Upcoming trips</a></li>
+        <li><a href="{{R}}trips/">All trips</a></li>
+        <li><a href="{{R}}pricing/">Pricing</a></li>
+        <li><a href="{{R}}gallery/">Gallery</a></li>
+        <li><a href="{{R}}blog/">Blog</a></li>
         <li><a href="{{R}}about/">About us</a></li>
-        <li><a href="{{R}}contact/">Contact</a></li>
       </ul>
     </div>
     <div>
       <h3>Trips</h3>
       <ul>
-        <li><a href="{{R}}trips/#himalayan-treks">Himalayan treks</a></li>
-        <li><a href="{{R}}trips/#valley-river-journeys">Valley and river journeys</a></li>
-        <li><a href="{{R}}trips/#weekend-getaways">Weekend getaways</a></li>
-        <li><a href="{{R}}trips/#high-altitude-treks">High altitude treks</a></li>
+{{=footer_trips}}
       </ul>
     </div>
     <div>
-      <h3>Contact</h3>
+      <h3>Help</h3>
       <ul>
+        <li><a href="{{R}}faq/">FAQ</a></li>
+        <li><a href="{{R}}contact/">Contact</a></li>
         <li><a href="https://wa.me/918003742763" target="_blank" rel="noopener">+91 80037 42763</a></li>
         <li><a href="mailto:Trailnamaadventures@gmail.com">Trailnamaadventures@gmail.com</a></li>
-        <li><a href="https://www.instagram.com/trailnama_adventures" target="_blank" rel="noopener">@trailnama_adventures</a></li>
       </ul>
-      <a class="btn btn-sm" href="{{R}}contact/#enquiry">Enquire</a>
     </div>
   </div>
   <div class="wrap foot-bottom">
     <p>&copy; {{year}} Trailnama Adventures</p>
-    <a href="#top">Back to top ↑</a>
+    <nav class="foot-legal" aria-label="Legal"><a href="{{R}}privacy/">Privacy policy</a><a href="{{R}}terms/">Terms and conditions</a></nav>
+    <a href="#top" class="to-top-link">Back to top <span class="m-arrow" aria-hidden="true">↑</span></a>
   </div>
 </footer>

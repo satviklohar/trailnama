@@ -47,9 +47,6 @@
     s.className = "m-zoom";
     img.before(s); s.appendChild(img);
   });
-  $$(".foot-bottom a").forEach(a => {               // back to top: the arrow can lift
-    a.innerHTML = a.innerHTML.replace("↑", '<span class="m-arrow" aria-hidden="true">↑</span>');
-  });
 
   /* ---------- masked headings: split into words, measure lines ---------- */
   function split(el) {
@@ -87,7 +84,7 @@
     });
     el.classList.add("m-split");
   }
-  $$(".hero h1, .page-hero h1, .section h2, .band h2").forEach(split);
+  $$(".hero h1, .page-hero h1, .section h2, .foot-big").forEach(split);
 
   /* ---------- assign reveal types ---------- */
   const STAGGER = 0.09;
@@ -106,9 +103,14 @@
   add(".form", "m-up");
   add(".form > *", "m-up", el => el.style.setProperty("--d", (0.15 + Array.from(el.parentElement.children).indexOf(el) * 0.07).toFixed(2) + "s"));
   add("#faq .eyebrow, details", "m-up");
-  add(".band-in > div > p, .band .btn", "m-up");
   add(".foot-grid > div, .foot-bottom > *", "m-up");
-  add(".ig-embeds", "m-up");
+  add(".ig-embeds, .ig-cta-in > *, .foot-cta > *", "m-up");
+  add(".post-card, .price-card", "m-up");
+  add(".detail-card, .book-card, .hl, .faq-more, .fine, .post-toc", "m-up");
+  add(".overview-main > .prose > p, .day-grid > div > .eyebrow, .day-grid > div > .sub", "m-up");
+  add(".post-body-text > *, .legal > *", "m-up", el => el.style.setProperty("--d", "0s"));
+  add(".post-media, .price-media", "m-mask", el => el.style.setProperty("--from", "100% 0 0 0"));
+  add(".post-cover", "m-mask", el => { el.style.setProperty("--from", "0 0 100% 0"); el.classList.add("m-px"); });
   add(".review", "m-side");
   // images
   add(".card-media", "m-mask", el => { el.style.setProperty("--from", "100% 0 0 0"); });
@@ -140,11 +142,11 @@
     });
   });
   // a card's photo and words follow the card itself
-  $$(".card").forEach(card => {
+  $$(".card, .post-card, .price-card").forEach(card => {
     const d = parseFloat(card.style.getPropertyValue("--d")) || 0;
-    const media = card.querySelector(".card-media");
+    const media = card.querySelector(".card-media, .post-media, .price-media");
     if (media) media.style.setProperty("--d", (d + 0.1).toFixed(2) + "s");
-    $$(".body > *", card).forEach((el, j) => {
+    $$(".body > *, .post-body > *, .price-body > *", card).forEach((el, j) => {
       el.classList.add("m-up");
       el.style.setProperty("--d", (d + 0.3 + j * 0.08).toFixed(2) + "s");
       targets.add(el);
@@ -170,7 +172,7 @@
   measureSteps();
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(measureSteps, 150); });
   $$(".steps").forEach(s => targets.add(s));
-  $$(".section h2, .band h2").forEach(h => targets.add(h));
+  $$(".section h2, .foot-big").forEach(h => targets.add(h));
 
   /* ---------- count-ups ---------- */
   function countUp(b, delay) {
@@ -213,7 +215,7 @@
   };
   targets.forEach(el => {
     if (el.closest("[hidden]")) return;
-    const card = el.closest(".card");
+    const card = el.closest(".card, .post-card, .price-card");
     const trigger = card ? cardTrigger(card) : MASKS.some(k => el.classList.contains(k)) ? el.parentElement : el;
     if (!byTrigger.has(trigger)) byTrigger.set(trigger, []);
     byTrigger.get(trigger).push(el);
@@ -239,8 +241,8 @@
   if (matchMedia("(hover: hover) and (min-width: 861px)").matches) {
     const px = [
       ...$$(".g-item img").map(el => ({ el, amp: 10, prop: "translate" })),
-      ...$$(".contact-photo img").map(el => ({ el, amp: 16, prop: "translate" })),
-      ...$$(".band").map(el => ({ el, amp: 40, prop: "--band-y" })),
+      ...$$(".contact-photo img, .post-cover img").map(el => ({ el, amp: 16, prop: "translate" })),
+      ...$$(".trips-list .trip-media img, .split-photos .sp-small").map(el => ({ el, amp: 14, prop: "translate" })),
     ];
     let busy = false;
     const run = () => {
@@ -256,6 +258,77 @@
     };
     addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(run); } }, { passive: true });
     run();
+  }
+
+
+  /* ---------- hover: soft 3D tilt with a light that follows the pointer ---------- */
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (fine) {
+    $$(".tilt").forEach(el => {
+      let raf = 0;
+      el.addEventListener("pointermove", e => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          el.style.setProperty("--rx", ((0.5 - y) * 6).toFixed(2) + "deg");
+          el.style.setProperty("--ry", ((x - 0.5) * 8).toFixed(2) + "deg");
+          el.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+          el.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+          el.classList.add("tilting");
+        });
+      });
+      el.addEventListener("pointerleave", () => {
+        cancelAnimationFrame(raf);
+        el.classList.remove("tilting");
+        el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg");
+      });
+    });
+
+    /* magnetic buttons: the big calls to action lean towards the pointer */
+    $$(".hero .cta .btn, .foot-cta .btn, .th-cta .btn, .book-card .btn:first-of-type").forEach(b => {
+      b.classList.add("magnetic");
+      b.addEventListener("pointermove", e => {
+        const r = b.getBoundingClientRect();
+        b.style.translate = `${((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1)}px`;
+      });
+      b.addEventListener("pointerleave", () => { b.style.translate = ""; });
+    });
+  }
+
+  /* ---------- marquee: drifts on its own, speeds up (and reverses) with your scroll ---------- */
+  const track = document.querySelector(".marquee-track");
+  if (track && track.getAnimations) {
+    const anim = track.getAnimations()[0];
+    let lastY = scrollY, rate = 1, target = 1, t;
+    if (anim) {
+      addEventListener("scroll", () => {
+        const dy = scrollY - lastY; lastY = scrollY;
+        target = Math.max(-5, Math.min(5, (dy >= 0 ? 1 : -1) * (1 + Math.abs(dy) / 6)));
+        clearTimeout(t); t = setTimeout(() => { target = target < 0 ? -1 : 1; }, 120);
+      }, { passive: true });
+      (function ease() {
+        rate += (target - rate) * 0.08;
+        if (!track.closest(".is-offscreen")) anim.playbackRate = rate;
+        requestAnimationFrame(ease);
+      })();
+    }
+  }
+
+  /* ---------- trip pages: the day timeline fills as you scroll past it ---------- */
+  const line = document.querySelector(".day-line");
+  if (line) {
+    const steps = $$("li", line);
+    let busy = false;
+    const fill = () => {
+      const r = line.getBoundingClientRect(), mid = innerHeight * 0.6;
+      const p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+      line.style.setProperty("--fill", p.toFixed(4));
+      steps.forEach(li => li.classList.toggle("lit", li.getBoundingClientRect().top + 14 < mid));
+      busy = false;
+    };
+    addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(fill); } }, { passive: true });
+    fill();
   }
 
   root.classList.add("motion-ready");

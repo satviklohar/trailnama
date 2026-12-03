@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "himalayan-treks",
+    "name": "Himalayan treks",
+    "kind": "trek",
+    "pill": "Trek",
+    "theme": "pine",
+    "price": "",
+    "image": "assets/photos/valley-trail.jpg",
+    "w": 1042, "h": 782,
+    "alt": "Trekkers walking a dirt trail through a wide Himalayan valley towards a lake",
+    "short": "Multi-day treks through mountain trails, high meadows and camps, paced so you can enjoy them.",
+    "meta": "Guided · Small group · Custom dates",
+    "tagline": "Mountain trails, high meadows and nights at camp.",
+    "intro": [
+      "These are multi-day treks led by a trip lead who has walked the route. The days are paced so you can walk, rest and take in the views, not race to the next camp.",
+      "Camps and stays are planned before you leave, so all you carry is a day pack and your curiosity. We match the route to your group's experience, from a first trek to something a little tougher."
+    ],
+    "facts": [["Level", "Easy to moderate"], ["Duration", "Multi-day"], ["Group", "Small group"], ["Best time", "Spring and autumn"]],
+    "highlights": [
+      ["Trails above the tree line", "Wide valleys, open meadows and the kind of quiet you don't get in the city."],
+      ["Camps under clear skies", "Evenings at camp with a warm meal and, on a clear night, more stars than you can count."],
+      ["A pace that works", "Regular breaks and enough time at the viewpoints, so the walk feels good the next day too."]
+    ],
+    "day": [
+      ["Morning", "Tea, breakfast and a short briefing on the day's route and weather."],
+      ["On the trail", "Walk in a steady group with stops for water, photos and a packed lunch."],
+      ["Afternoon", "Reach camp, rest, explore nearby and help yourself to hot drinks."],
+      ["Evening", "Dinner together, a chat about tomorrow and an early night."]
+    ],
+    "good_for": ["First-time trekkers and regular hikers", "Friends and small groups", "Anyone who wants the mountains without doing the planning"],
+    "included": ["A trip lead who knows the route", "Itinerary, camps and stays planned in advance", "A small group, so nobody gets left behind", "WhatsApp support before and during the trip"],
+    "excluded": ["Travel to the starting point, unless your quote says otherwise", "Personal gear and expenses", "Travel insurance"],
+    "pack": ["Broken-in trekking shoes", "Warm layers and a rain jacket", "A 30 to 40 litre backpack", "Water bottle and sun cap", "Personal medicines"],
+    "faqs": [
+      ["I have never trekked before. Can I join?", "Yes. Tell us about your fitness and any past walks, and we will suggest a route that suits you."],
+      ["How fit do I need to be?", "If you can walk for four to five hours with short breaks, you will manage most of these routes. We share a simple prep plan once you book."],
+      ["Where do we stay?", "In camps or simple stays along the route, depending on the trek. Your itinerary lists every night before you pay."]
+    ],
+    "gallery": ["valley-trail", "waterfall", "trail-rest"]
+  },
+  {
+    "slug": "valley-river-journeys",
+    "name": "Valley and river journeys",
+    "kind": "trip",
+    "pill": "Group trip",
+    "theme": "river",
+    "price": "",
+    "image": "assets/photos/river-bridge.jpg",
+    "w": 934, "h": 610,
+    "alt": "A white arch bridge over a turquoise river confluence below a hillside town",
+    "short": "Relaxed trips through hill towns, rivers and valleys, with comfortable stays.",
+    "meta": "Easy pace · Stays included",
+    "tagline": "Hill towns, river bends and slow mornings.",
+    "intro": [
+      "An easy-paced group trip that mixes short walks, river views and stops in hill towns. You get the outdoors during the day and a comfortable stay at night.",
+      "It suits travellers who want fresh air and good views without long days on foot, including families and mixed-age groups."
+    ],
+    "facts": [["Level", "Easy"], ["Duration", "A few days"], ["Group", "Small group"], ["Stays", "Included"]],
+    "highlights": [
+      ["Rivers and confluences", "Stand where rivers meet, walk across old bridges and watch the water change colour through the day."],
+      ["Hill-town stops", "Wander through small towns, local markets and cafés with a view."],
+      ["Short, scenic walks", "Gentle walks to viewpoints and riverbanks that suit every age in the group."]
+    ],
+    "day": [
+      ["Morning", "Unhurried breakfast, then a drive or short walk to the first stop."],
+      ["Midday", "Riverside viewpoints, a local lunch and time to explore."],
+      ["Afternoon", "An easy walk or a scenic drive to the next town."],
+      ["Evening", "Check in, freshen up and dinner together."]
+    ],
+    "good_for": ["Families and mixed-age groups", "Travellers who prefer short walks", "A relaxed break with friends"],
+    "included": ["A trip lead with the group", "Comfortable stays, listed in your itinerary", "Planned route and stops", "WhatsApp support before and during the trip"],
+    "excluded": ["Travel to the starting point, unless your quote says otherwise", "Meals not listed in the itinerary", "Personal expenses and travel insurance"],
+    "pack": ["Comfortable walking shoes", "A light jacket", "Sunscreen and sunglasses", "A small day bag", "Personal medicines"],
+    "faqs": [
+      ["Is this trip suitable for older travellers or kids?", "Usually, yes. The walks are short and optional. Tell us who is coming and we will confirm."],
+      ["What kind of stays are these?", "Clean, comfortable hotels or homestays. The exact stays are named in your itinerary."],
+      ["Can we book this privately for our family?", "Yes. We can plan it as a private trip for your group on dates that suit you."]
+    ],
+    "gallery": ["river-bridge", "jaipur-lake", "monsoon-train"]
+  },
+  {
+    "slug": "weekend-getaways",
+    "name": "Weekend getaways",
+    "kind": "weekend",
+    "pill": "Weekend",
+    "theme": "monsoon",
+    "price": "",
+    "image": "assets/photos/monsoon-train.jpg",
+    "w": 932, "h": 700,
+    "alt": "Misty green hills and a waterfall beside a railway line in the monsoon",
+    "short": "A short reset from the city: fresh air, waterfalls and easy trails over a weekend.",
+    "meta": "2 days · Beginner friendly",
+    "tagline": "Two days, one trail, back by Monday.",
+    "intro": [
+      "Two-day escapes for when you can't take a week off. Easy trails, waterfalls and a night away, and you are back in time for Monday.",
+      "They are a good first trip with us and an easy way to try trekking before signing up for something longer."
+    ],
+    "facts": [["Level", "Beginner friendly"], ["Duration", "2 days"], ["Group", "Small group"], ["Best time", "Monsoon and winter"]],
+    "highlights": [
+      ["Waterfalls and green hills", "In the monsoon the hills turn green and the waterfalls come alive."],
+      ["Easy trails", "Short, well-used trails that suit beginners and anyone getting back into it."],
+      ["A real break", "Phones down, fresh air in, and a night away from the city."]
+    ],
+    "day": [
+      ["Day 1 morning", "Meet the group, travel out of the city and start the trail."],
+      ["Day 1 evening", "Reach the stay, dinner and an evening off your screen."],
+      ["Day 2 morning", "Sunrise walk or waterfall visit, then breakfast."],
+      ["Day 2 afternoon", "Head back, home by evening."]
+    ],
+    "good_for": ["Working professionals", "Beginners trying their first trail", "Quick plans with friends"],
+    "included": ["A trip lead with the group", "Planned route and overnight stay", "A small group", "WhatsApp support before and during the trip"],
+    "excluded": ["Meals not listed in the itinerary", "Personal expenses", "Travel insurance"],
+    "pack": ["Shoes with good grip", "A rain jacket or poncho in the monsoon", "A change of clothes", "Water bottle", "A small torch"],
+    "faqs": [
+      ["Can I come alone?", "Yes. Many people join weekend trips on their own, and it is an easy way to meet the group."],
+      ["Are monsoon trails safe?", "We pick routes that suit the conditions and avoid swollen streams and risky stretches. The trip lead can change the plan on the day if needed."],
+      ["What if it rains a lot?", "It usually does in the monsoon, which is half the fun. Pack a rain layer and a dry change of clothes."]
+    ],
+    "gallery": ["monsoon-train", "waterfall", "trail-rest"]
+  },
+  {
+    "slug": "high-altitude-treks",
+    "name": "High altitude treks",
+    "kind": "trek",
+    "pill": "High altitude",
+    "theme": "glacier",
+    "price": "",
+    "image": "assets/photos/annapurna-south.jpg",
+    "w": 932, "h": 700,
+    "alt": "An avalanche cloud rolling down the snow and ice of Annapurna South",
+    "short": "For experienced trekkers ready for snow and big views, with time to acclimatise built in.",
+    "meta": "Challenging · Custom dates",
+    "tagline": "Snow, high passes and the big Himalayan views.",
+    "intro": [
+      "Longer, tougher routes into snow and high passes. The plan includes time to acclimatise, and the trip lead makes the safety calls on the mountain.",
+      "These treks are for people who have done multi-day treks before and are ready for cold mornings and long days."
+    ],
+    "facts": [["Level", "Challenging"], ["Duration", "Longer treks"], ["Group", "Small group"], ["Experience", "Previous treks needed"]],
+    "highlights": [
+      ["Snow and glaciers", "Walk among snow fields and ice, with the big peaks close enough to hear."],
+      ["Acclimatisation built in", "The itinerary gives your body time to adjust to the altitude before the high days."],
+      ["A summit-day feeling", "Early starts, a hard push and the reward of a view that stays with you."]
+    ],
+    "day": [
+      ["Before dawn", "Early wake-up, hot drinks and a check on how everyone is feeling."],
+      ["On the trail", "A steady climb with regular breaks, at a pace the whole group can hold."],
+      ["Afternoon", "Reach camp early to rest and let the body adjust."],
+      ["Evening", "Warm dinner, a health check and the plan for tomorrow."]
+    ],
+    "good_for": ["Trekkers with previous multi-day experience", "People ready for cold, long days", "Those chasing big Himalayan views"],
+    "included": ["A trip lead who makes the safety calls", "Acclimatisation days in the itinerary", "Camps and stays planned in advance", "WhatsApp support before and during the trip"],
+    "excluded": ["Travel to the starting point, unless your quote says otherwise", "Personal gear and expenses", "Travel insurance (strongly recommended)"],
+    "pack": ["Waterproof trekking boots", "Thermal and down layers", "Gloves, beanie and sunglasses", "Trekking poles", "Personal medicines, after talking to your doctor"],
+    "faqs": [
+      ["Do I need previous trekking experience?", "Yes. You should have done at least one multi-day trek before. Tell us what you have done and we will advise."],
+      ["What about altitude sickness?", "The itinerary includes acclimatisation, and the trip lead watches for symptoms. If someone is unwell, they go down. Read our altitude guide on the blog for more."],
+      ["Is a medical check needed?", "We recommend talking to your doctor before any high altitude trek, especially if you have a health condition."]
+    ],
+    "gallery": ["annapurna-south", "milky-way", "valley-trail"]
+  }
+]

@@ -1,0 +1,42 @@
+  <section class="page-hero theme-gallery">
+{{> page-hero}}
+    <div class="ph-collage" aria-hidden="true">
+      <img src="{{R}}assets/photos/annapurna-south.jpg" alt="" width="932" height="700" class="pc pc1">
+      <img src="{{R}}assets/photos/milky-way.jpg" alt="" width="936" height="702" class="pc pc2">
+      <img src="{{R}}assets/photos/river-bridge.jpg" alt="" width="934" height="610" class="pc pc3">
+    </div>
+    <div class="wrap ph-inner">
+      {{=crumbs}}
+      <h1>Photos from the trail</h1>
+      <p>Snow peaks, quiet valleys, waterfalls and nights under the stars. Tap any photo to see it bigger.</p>
+      <div class="chips" role="group" aria-label="Filter photos">
+        <button class="chip active" data-gfilter="all" aria-pressed="true">All</button>
+        <button class="chip" data-gfilter="mountains" aria-pressed="false">Mountains</button>
+        <button class="chip" data-gfilter="water" aria-pressed="false">Rivers and waterfalls</button>
+        <button class="chip" data-gfilter="trail" aria-pressed="false">On the trail</button>
+        <button class="chip" data-gfilter="night" aria-pressed="false">Night sky</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="gallery gallery-full" id="gallery-grid" data-lb-group>
+        {{=gallery_items}}
+      </div>
+      <p class="gallery-empty" hidden>No photos in this set yet.</p>
+    </div>
+  </section>
+
+  <section class="section alt ig-cta-band">
+    <div class="wrap ig-cta-in">
+      <div>
+        <p class="eyebrow">Instagram</p>
+        <h2>There is a lot more on Instagram</h2>
+        <p class="sub">Reels, trail stories and the latest trips go up there first.</p>
+      </div>
+      <div class="link-row">
+        <a class="btn btn-ig" href="https://www.instagram.com/trailnama_adventures" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="fill"/></svg>Follow @trailnama_adventures</a>
+      </div>
+    </div>
+  </section>

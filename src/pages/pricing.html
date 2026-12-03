@@ -1,0 +1,62 @@
+  <section class="page-hero theme-pricing">
+{{> page-hero}}
+    <div class="wrap ph-inner">
+      {{=crumbs}}
+      <h1>Clear prices, no surprises</h1>
+      <p>Every trip is priced for your dates and group size. You get the full itinerary, inclusions and price in writing before you pay anything.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Trips and prices</p><h2>Pick a trip, get a quote</h2></div>
+        <p class="sub">Prices change with the season, route and group size, so we quote for your exact plan. Send your dates and we will reply with the price.</p>
+      </div>
+      <div class="price-grid">
+{{=price_rows}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">How it is priced</p><h2>What decides the price</h2></div></div>
+      <div class="values factors">
+        <div class="value"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Days and season</h3><p>Longer trips cost more, and peak season can change stay and transport prices.</p></div>
+        <div class="value"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 010 5.5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg><h3>Group size</h3><p>Shared costs like transport and the trip lead are split across the group.</p></div>
+        <div class="value"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10l9-6 9 6v10"/><path d="M9 20v-6h6v6"/></svg><h3>Stays</h3><p>Camps, homestays or hotels, depending on the trip and what you prefer.</p></div>
+        <div class="value"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14l-1.5-6h-11z"/><circle cx="8" cy="18.5" r="1.5"/><circle cx="16" cy="18.5" r="1.5"/><path d="M7 11l1.5-4h7L17 11"/></svg><h3>Transport</h3><p>Whether travel from the meeting point is part of the trip or arranged by you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split pricing-split">
+      <div>
+        <p class="eyebrow">Paying for a trip</p>
+        <h2>How booking and payment work</h2>
+        <ol class="steps steps-big steps-col" aria-label="How payment works">
+          <li><b>1</b><div><strong>Ask for a quote</strong><span>Share your trip, dates and group size on WhatsApp or the form.</span></div></li>
+          <li><b>2</b><div><strong>Get it in writing</strong><span>We send the itinerary, what is included, what is not, the price and the cancellation terms.</span></div></li>
+          <li><b>3</b><div><strong>Confirm your seat</strong><span>Pay the amount shown in your quote to lock your place. The payment schedule is in the quote.</span></div></li>
+        </ol>
+      </div>
+      <div class="detail-grid detail-grid-2">
+        <div class="detail-card yes"><h3>Usually included</h3><ul class="ticks"><li>A trip lead who knows the route</li><li>Planned itinerary and stays listed in your quote</li><li>Small group</li><li>WhatsApp support before and during the trip</li></ul></div>
+        <div class="detail-card no"><h3>Usually not included</h3><ul class="crosses"><li>Travel to the starting point, unless your quote says so</li><li>Personal gear and expenses</li><li>Travel insurance</li></ul></div>
+        <p class="fine">Your quote is the final word on what your trip includes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="wrap narrow">
+      <p class="eyebrow">Price questions</p>
+      <h2>Good to know</h2>
+      <details><summary>Why don't you list fixed prices?</summary><p>Prices depend on dates, group size, stays and transport. Quoting for your exact plan means you do not pay for things you do not need.</p></details>
+      <details><summary>Are there hidden charges?</summary><p>No. Everything included and not included is listed in your written quote before you pay.</p></details>
+      <details><summary>Can you plan a trip within my budget?</summary><p>Yes. Tell us your budget and we will suggest a route and stays that fit it.</p></details>
+      <details><summary>What if I need to cancel?</summary><p>The cancellation terms for your trip are part of your written quote, so you know them before you pay. See our <a class="link" href="{{R}}terms/">terms</a> for more.</p></details>
+    </div>
+  </section>

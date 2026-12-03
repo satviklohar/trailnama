@@ -1,0 +1,39 @@
+  <section class="page-hero post-hero">
+    <div class="th-bg" aria-hidden="true" style="background-image:url('{{=cover_bg}}')"></div>
+    <div class="wrap narrow ph-inner">
+      {{=crumbs}}
+      <p class="th-pill"><span class="pill">{{=tag}}</span></p>
+      <h1>{{=title}}</h1>
+      <p class="post-hero-meta"><time datetime="{{=date}}">{{=date_text}}</time> · {{=read}} · By the Trailnama team</p>
+    </div>
+  </section>
+
+  <div class="wrap post-cover-wrap">
+    <figure class="post-cover">{{=cover}}<figcaption>{{=caption}}</figcaption></figure>
+  </div>
+
+  <section class="section post-section">
+    <div class="wrap post-grid">
+      <aside class="post-toc" aria-label="In this guide">
+        <p>In this guide</p>
+        <ol>{{=toc}}</ol>
+        <div class="share">
+          <p>Share</p>
+          <a class="share-btn" href="{{=share_wa}}" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.3 9.3 0 0 0-8 14l-1.3 4.8 4.9-1.3A9.3 9.3 0 1 0 12 2.6z"/></svg></a>
+          <button class="share-btn" type="button" data-copy="{{=url}}" aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/></svg></button>
+        </div>
+      </aside>
+      <article class="prose post-body-text">
+{{=body}}
+      </article>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Keep reading</p><h2>More from the blog</h2></div><a class="link" href="{{R}}blog/">All guides <span aria-hidden="true">→</span></a></div>
+      <div class="posts">
+{{=more}}
+      </div>
+    </div>
+  </section>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Upcoming Treks &amp; Group Trips | Trailnama Adventures</title>
+<title>Treks &amp; Group Trips | Trailnama Adventures</title>
 <meta name="description" content="Himalayan treks, valley and river journeys, weekend getaways and high altitude treks. Small groups, a trip lead who knows the route and clear pricing. Ask for the next dates.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://trailnama.vercel.app/trips/">
@@ -13,14 +13,14 @@
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="Trailnama Adventures">
 <meta property="og:url" content="https://trailnama.vercel.app/trips/">
-<meta property="og:title" content="Upcoming treks and group trips | Trailnama Adventures">
+<meta property="og:title" content="Treks and group trips | Trailnama Adventures">
 <meta property="og:description" content="Himalayan treks, valley and river journeys, weekend getaways and high altitude treks. Small groups, a trip lead who knows the route and clear pricing. Ask for the next dates.">
 <meta property="og:image" content="https://trailnama.vercel.app/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Trailnama Adventures: Find your trail beyond the city">
+<meta property="og:image:alt" content="Treks and group trips | Trailnama Adventures">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Upcoming treks and group trips | Trailnama Adventures">
+<meta name="twitter:title" content="Treks and group trips | Trailnama Adventures">
 <meta name="twitter:description" content="Himalayan treks, valley and river journeys, weekend getaways and high altitude treks. Small groups, a trip lead who knows the route and clear pricing. Ask for the next dates.">
 <meta name="twitter:image" content="https://trailnama.vercel.app/assets/og.jpg">
 
@@ -60,6 +60,7 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="../styles.css">
 
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -119,7 +120,7 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Upcoming trips",
+     "name": "Trips",
      "item": "https://trailnama.vercel.app/trips/"
     }
    ]
@@ -131,54 +132,22 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
     {
      "@type": "ListItem",
      "position": 1,
-     "item": {
-      "@type": "TouristTrip",
-      "name": "Himalayan treks",
-      "description": "Guided treks through mountain trails, high meadows and camps, planned around your pace.",
-      "image": "https://trailnama.vercel.app/assets/photos/valley-trail.jpg",
-      "provider": {
-       "@id": "https://trailnama.vercel.app/#agency"
-      }
-     }
+     "url": "https://trailnama.vercel.app/trips/himalayan-treks/"
     },
     {
      "@type": "ListItem",
      "position": 2,
-     "item": {
-      "@type": "TouristTrip",
-      "name": "Valley and river journeys",
-      "description": "Relaxed trips through hill towns, rivers and valleys, with comfortable stays.",
-      "image": "https://trailnama.vercel.app/assets/photos/river-bridge.jpg",
-      "provider": {
-       "@id": "https://trailnama.vercel.app/#agency"
-      }
-     }
+     "url": "https://trailnama.vercel.app/trips/valley-river-journeys/"
     },
     {
      "@type": "ListItem",
      "position": 3,
-     "item": {
-      "@type": "TouristTrip",
-      "name": "Weekend getaways",
-      "description": "A short reset from the city: fresh air, waterfalls and easy trails over a weekend.",
-      "image": "https://trailnama.vercel.app/assets/photos/waterfall.jpg",
-      "provider": {
-       "@id": "https://trailnama.vercel.app/#agency"
-      }
-     }
+     "url": "https://trailnama.vercel.app/trips/weekend-getaways/"
     },
     {
      "@type": "ListItem",
      "position": 4,
-     "item": {
-      "@type": "TouristTrip",
-      "name": "High altitude treks",
-      "description": "For experienced trekkers ready for snow and big views, with acclimatisation built in.",
-      "image": "https://trailnama.vercel.app/assets/photos/annapurna-south.jpg",
-      "provider": {
-       "@id": "https://trailnama.vercel.app/#agency"
-      }
-     }
+     "url": "https://trailnama.vercel.app/trips/high-altitude-treks/"
     }
    ]
   }
@@ -187,6 +156,7 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
 </script>
 </head>
 <body data-page="trips">
+<div id="top" tabindex="-1"></div>
 
 <div class="loader" aria-hidden="true">
   <div class="loader-in">
@@ -223,14 +193,17 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><i></i></div>
 
-<header class="nav" id="top">
+<header class="nav">
   <div class="nav-inner">
     <a href="../" class="brand" aria-label="Trailnama Adventures home"><img src="../assets/logo-crop.jpeg" alt="Trailnama Adventures" width="56" height="48"></a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
     <nav class="links" id="links" aria-label="Main">
       <a href="../">Home</a>
-      <a href="../trips/" class="active" aria-current="page">Upcoming trips</a>
-      <a href="../about/">About us</a>
+      <a href="../trips/" class="active" aria-current="page">Trips</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="../gallery/">Gallery</a>
+      <a href="../blog/">Blog</a>
+      <a href="../about/">About</a>
       <a href="../contact/">Contact</a>
       <a href="../contact/#enquiry" class="btn btn-sm">Enquire</a>
     </nav>
@@ -252,9 +225,9 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
     </svg>
 
     <div class="wrap ph-inner">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Upcoming trips</span></nav>
-      <h1>Upcoming treks and group trips</h1>
-      <p>Small groups, a trip lead who knows the route and clear pricing. Departure dates are shared on WhatsApp and Instagram, so ask us for the next one.</p>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Trips</span></nav>
+      <h1>Treks and group trips</h1>
+      <p>Small groups, a trip lead who knows the route and clear pricing. Each trip has its own page with the full plan. Departure dates go out on WhatsApp and Instagram, so ask us for the next one.</p>
       <div class="chips" role="group" aria-label="Filter trips">
         <button class="chip active" data-filter="all" aria-pressed="true">All trips</button>
         <button class="chip" data-filter="trek" aria-pressed="false">Treks</button>
@@ -266,79 +239,63 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
 
   <section class="section trips-list">
     <div class="wrap">
-      <article class="trip" id="himalayan-treks" data-kind="trek" data-trip-name="Himalayan treks" data-trip-desc="Guided treks through mountain trails, high meadows and camps, planned around your pace." data-trip-img="../assets/photos/valley-trail.jpg">
-        <div class="trip-media"><img src="../assets/photos/valley-trail.jpg" alt="Two trekkers on a trail through a wide Himalayan valley" width="521" height="391" loading="eager" decoding="async"><span class="pill">Trek</span></div>
+      <article class="trip theme-pine" id="himalayan-treks" data-kind="trek" data-trip-name="Himalayan treks" data-trip-desc="Multi-day treks through mountain trails, high meadows and camps, paced so you can enjoy them." data-trip-img="assets/photos/valley-trail.jpg" data-trip-url="trips/himalayan-treks/">
+        <a class="trip-media" href="../trips/himalayan-treks/" tabindex="-1" aria-hidden="true"><img src="../assets/photos/valley-trail.jpg" alt="" width="1042" height="782" loading="lazy" decoding="async"><span class="pill">Trek</span><span class="trip-media-cta">View trip <span aria-hidden="true">→</span></span></a>
         <div class="trip-body">
-          <h2>Himalayan treks</h2>
-          <p class="trip-lead">Guided treks through mountain trails, high meadows and camps, planned around your pace.</p>
-          <p>Multi-day treks with a trip lead who knows the route. Days are paced so you can walk, rest and actually take in the views, with camps and stays planned in advance.</p>
-          <dl class="facts">
-            <div><dt>Level</dt><dd>Matched to your experience</dd></div>
-            <div><dt>Length</dt><dd>Multi-day</dd></div>
-            <div><dt>Group</dt><dd>Small group</dd></div>
-          </dl>
+          <h2><a href="../trips/himalayan-treks/">Himalayan treks</a></h2>
+          <p class="trip-lead">Multi-day treks through mountain trails, high meadows and camps, paced so you can enjoy them.</p>
+          <p>These are multi-day treks led by a trip lead who has walked the route. The days are paced so you can walk, rest and take in the views, not race to the next camp.</p>
+          <dl class="facts"><div><dt>Level</dt><dd>Easy to moderate</dd></div><div><dt>Duration</dt><dd>Multi-day</dd></div><div><dt>Group</dt><dd>Small group</dd></div></dl>
           <h3>Good for</h3>
-          <ul class="ticks"><li>First-time trekkers and regular hikers</li><li>Friends and small groups</li><li>Anyone who wants mountains without the planning</li></ul>
+          <ul class="ticks"><li>First-time trekkers and regular hikers</li><li>Friends and small groups</li><li>Anyone who wants the mountains without doing the planning</li></ul>
           <div class="trip-cta">
-            <a class="btn" href="https://wa.me/918003742763?text=Hi%20Trailnama%20Adventures%2C%20when%20is%20the%20next%20himalayan%20treks%20departure%3F" target="_blank" rel="noopener">Ask for next dates<span class="sr-only"> for himalayan treks</span></a>
-            <a class="btn btn-outline" href="../contact/?trip=Himalayan%20treks#enquiry">Send an enquiry<span class="sr-only"> about himalayan treks</span></a>
+            <a class="btn" href="../trips/himalayan-treks/">View trip details<span class="sr-only">: Himalayan treks</span></a>
+            <a class="btn btn-outline" href="https://wa.me/918003742763?text=Hi%20Trailnama%20Adventures%2C%20when%20are%20the%20next%20dates%20for%20Himalayan%20treks%3F" target="_blank" rel="noopener">Ask for dates<span class="sr-only"> for Himalayan treks</span></a>
           </div>
         </div>
       </article>
-      <article class="trip" id="valley-river-journeys" data-kind="trip" data-trip-name="Valley and river journeys" data-trip-desc="Relaxed trips through hill towns, rivers and valleys, with comfortable stays." data-trip-img="../assets/photos/river-bridge.jpg">
-        <div class="trip-media"><img src="../assets/photos/river-bridge.jpg" alt="A bridge over a green river in a hill town" width="467" height="305" loading="lazy" decoding="async"><span class="pill">Group trip</span></div>
+      <article class="trip theme-river" id="valley-river-journeys" data-kind="trip" data-trip-name="Valley and river journeys" data-trip-desc="Relaxed trips through hill towns, rivers and valleys, with comfortable stays." data-trip-img="assets/photos/river-bridge.jpg" data-trip-url="trips/valley-river-journeys/">
+        <a class="trip-media" href="../trips/valley-river-journeys/" tabindex="-1" aria-hidden="true"><img src="../assets/photos/river-bridge.jpg" alt="" width="934" height="610" loading="lazy" decoding="async"><span class="pill">Group trip</span><span class="trip-media-cta">View trip <span aria-hidden="true">→</span></span></a>
         <div class="trip-body">
-          <h2>Valley and river journeys</h2>
+          <h2><a href="../trips/valley-river-journeys/">Valley and river journeys</a></h2>
           <p class="trip-lead">Relaxed trips through hill towns, rivers and valleys, with comfortable stays.</p>
-          <p>Easy-paced group trips that mix short walks, river views and hill-town stops. Good for travellers who want the outdoors with comfortable stays at the end of the day.</p>
-          <dl class="facts">
-            <div><dt>Level</dt><dd>Easy</dd></div>
-            <div><dt>Length</dt><dd>A few days</dd></div>
-            <div><dt>Group</dt><dd>Small group, stays included</dd></div>
-          </dl>
+          <p>An easy-paced group trip that mixes short walks, river views and stops in hill towns. You get the outdoors during the day and a comfortable stay at night.</p>
+          <dl class="facts"><div><dt>Level</dt><dd>Easy</dd></div><div><dt>Duration</dt><dd>A few days</dd></div><div><dt>Group</dt><dd>Small group</dd></div></dl>
           <h3>Good for</h3>
           <ul class="ticks"><li>Families and mixed-age groups</li><li>Travellers who prefer short walks</li><li>A relaxed break with friends</li></ul>
           <div class="trip-cta">
-            <a class="btn" href="https://wa.me/918003742763?text=Hi%20Trailnama%20Adventures%2C%20when%20is%20the%20next%20valley%20and%20river%20journeys%20departure%3F" target="_blank" rel="noopener">Ask for next dates<span class="sr-only"> for valley and river journeys</span></a>
-            <a class="btn btn-outline" href="../contact/?trip=Valley%20and%20river%20journeys#enquiry">Send an enquiry<span class="sr-only"> about valley and river journeys</span></a>
+            <a class="btn" href="../trips/valley-river-journeys/">View trip details<span class="sr-only">: Valley and river journeys</span></a>
+            <a class="btn btn-outline" href="https://wa.me/918003742763?text=Hi%20Trailnama%20Adventures%2C%20when%20are%20the%20next%20dates%20for%20valley%20and%20river%20journeys%3F" target="_blank" rel="noopener">Ask for dates<span class="sr-only"> for valley and river journeys</span></a>
           </div>
         </div>
       </article>
-      <article class="trip" id="weekend-getaways" data-kind="weekend" data-trip-name="Weekend getaways" data-trip-desc="A short reset from the city: fresh air, waterfalls and easy trails over a weekend." data-trip-img="../assets/photos/waterfall.jpg">
-        <div class="trip-media"><img src="../assets/photos/waterfall.jpg" alt="A trekker standing at the foot of a mountain waterfall" width="466" height="350" loading="lazy" decoding="async"><span class="pill">Weekend</span></div>
+      <article class="trip theme-monsoon" id="weekend-getaways" data-kind="weekend" data-trip-name="Weekend getaways" data-trip-desc="A short reset from the city: fresh air, waterfalls and easy trails over a weekend." data-trip-img="assets/photos/monsoon-train.jpg" data-trip-url="trips/weekend-getaways/">
+        <a class="trip-media" href="../trips/weekend-getaways/" tabindex="-1" aria-hidden="true"><img src="../assets/photos/monsoon-train.jpg" alt="" width="932" height="700" loading="lazy" decoding="async"><span class="pill">Weekend</span><span class="trip-media-cta">View trip <span aria-hidden="true">→</span></span></a>
         <div class="trip-body">
-          <h2>Weekend getaways</h2>
+          <h2><a href="../trips/weekend-getaways/">Weekend getaways</a></h2>
           <p class="trip-lead">A short reset from the city: fresh air, waterfalls and easy trails over a weekend.</p>
-          <p>Two-day escapes for when you can't take a week off. Easy trails, waterfalls and a night away, back in time for Monday.</p>
-          <dl class="facts">
-            <div><dt>Level</dt><dd>Beginner friendly</dd></div>
-            <div><dt>Length</dt><dd>2 days</dd></div>
-            <div><dt>Group</dt><dd>Small group</dd></div>
-          </dl>
+          <p>Two-day escapes for when you can&#x27;t take a week off. Easy trails, waterfalls and a night away, and you are back in time for Monday.</p>
+          <dl class="facts"><div><dt>Level</dt><dd>Beginner friendly</dd></div><div><dt>Duration</dt><dd>2 days</dd></div><div><dt>Group</dt><dd>Small group</dd></div></dl>
           <h3>Good for</h3>
           <ul class="ticks"><li>Working professionals</li><li>Beginners trying their first trail</li><li>Quick plans with friends</li></ul>
           <div class="trip-cta">
-            <a class="btn" href="https://wa.me/918003742763?text=Hi%20Trailnama%20Adventures%2C%20when%20is%20the%20next%20weekend%20getaways%20departure%3F" target="_blank" rel="noopener">Ask for next dates<span class="sr-only"> for weekend getaways</span></a>
-            <a class="btn btn-outline" href="../contact/?trip=Weekend%20getaways#enquiry">Send an enquiry<span class="sr-only"> about weekend getaways</span></a>
+            <a class="btn" href="../trips/weekend-getaways/">View trip details<span class="sr-only">: Weekend getaways</span></a>
+            <a class="btn btn-outline" href="https://wa.me/918003742763?text=Hi%20Trailnama%20Adventures%2C%20when%20are%20the%20next%20dates%20for%20weekend%20getaways%3F" target="_blank" rel="noopener">Ask for dates<span class="sr-only"> for weekend getaways</span></a>
           </div>
         </div>
       </article>
-      <article class="trip" id="high-altitude-treks" data-kind="trek" data-trip-name="High altitude treks" data-trip-desc="For experienced trekkers ready for snow and big views, with acclimatisation built in." data-trip-img="../assets/photos/annapurna-south.jpg">
-        <div class="trip-media"><img src="../assets/photos/annapurna-south.jpg" alt="Snow and glacier on the face of Annapurna South" width="466" height="350" loading="lazy" decoding="async"><span class="pill">High altitude</span></div>
+      <article class="trip theme-glacier" id="high-altitude-treks" data-kind="trek" data-trip-name="High altitude treks" data-trip-desc="For experienced trekkers ready for snow and big views, with time to acclimatise built in." data-trip-img="assets/photos/annapurna-south.jpg" data-trip-url="trips/high-altitude-treks/">
+        <a class="trip-media" href="../trips/high-altitude-treks/" tabindex="-1" aria-hidden="true"><img src="../assets/photos/annapurna-south.jpg" alt="" width="932" height="700" loading="lazy" decoding="async"><span class="pill">High altitude</span><span class="trip-media-cta">View trip <span aria-hidden="true">→</span></span></a>
         <div class="trip-body">
-          <h2>High altitude treks</h2>
-          <p class="trip-lead">For experienced trekkers ready for snow and big views, with acclimatisation built in.</p>
+          <h2><a href="../trips/high-altitude-treks/">High altitude treks</a></h2>
+          <p class="trip-lead">For experienced trekkers ready for snow and big views, with time to acclimatise built in.</p>
           <p>Longer, tougher routes into snow and high passes. The plan includes time to acclimatise, and the trip lead makes the safety calls on the mountain.</p>
-          <dl class="facts">
-            <div><dt>Level</dt><dd>Challenging</dd></div>
-            <div><dt>Length</dt><dd>Longer treks</dd></div>
-            <div><dt>Group</dt><dd>Small group</dd></div>
-          </dl>
+          <dl class="facts"><div><dt>Level</dt><dd>Challenging</dd></div><div><dt>Duration</dt><dd>Longer treks</dd></div><div><dt>Group</dt><dd>Small group</dd></div></dl>
           <h3>Good for</h3>
           <ul class="ticks"><li>Trekkers with previous multi-day experience</li><li>People ready for cold, long days</li><li>Those chasing big Himalayan views</li></ul>
           <div class="trip-cta">
-            <a class="btn" href="https://wa.me/918003742763?text=Hi%20Trailnama%20Adventures%2C%20when%20is%20the%20next%20high%20altitude%20treks%20departure%3F" target="_blank" rel="noopener">Ask for next dates<span class="sr-only"> for high altitude treks</span></a>
-            <a class="btn btn-outline" href="../contact/?trip=High%20altitude%20treks#enquiry">Send an enquiry<span class="sr-only"> about high altitude treks</span></a>
+            <a class="btn" href="../trips/high-altitude-treks/">View trip details<span class="sr-only">: High altitude treks</span></a>
+            <a class="btn btn-outline" href="https://wa.me/918003742763?text=Hi%20Trailnama%20Adventures%2C%20when%20are%20the%20next%20dates%20for%20high%20altitude%20treks%3F" target="_blank" rel="noopener">Ask for dates<span class="sr-only"> for high altitude treks</span></a>
           </div>
         </div>
       </article>
@@ -360,8 +317,8 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
   <section class="section" id="covers">
     <div class="wrap split">
       <div class="split-photos">
-        <img class="sp-main" src="../assets/photos/trail-rest.jpg" alt="A trekker resting on a green hillside with a trail dog" width="436" height="304" loading="lazy" decoding="async">
-        <img class="sp-small" src="../assets/photos/monsoon-train.jpg" alt="Misty green hills and a waterfall in the monsoon" width="466" height="350" loading="lazy" decoding="async">
+        <img class="sp-main" src="../assets/photos/trail-rest.jpg" alt="A smiling trekker lying on a grassy hillside, hugging a trail dog" width="872" height="608" loading="lazy" decoding="async">
+        <img class="sp-small" src="../assets/photos/waterfall.jpg" alt="A trekker standing at the foot of a tall waterfall on a bare rock face" width="932" height="700" loading="lazy" decoding="async">
       </div>
       <div>
         <p class="eyebrow">What's included</p>
@@ -373,43 +330,20 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><strong>Small groups</strong><span>Easier to move, easier to talk, easier to enjoy.</span></div></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><strong>WhatsApp support</strong><span>Ask questions before the trip and reach us during it.</span></div></li>
         </ul>
-        <a href="../contact/#enquiry" class="btn">Ask about a trip</a>
+        <div class="link-row"><a href="../contact/#enquiry" class="btn">Ask about a trip</a><a class="link" href="../pricing/">How pricing works <span aria-hidden="true">→</span></a></div>
       </div>
-    </div>
-  </section>
-
-
-  <!-- INSTAGRAM: live feed, hand-picked reels, or a photo grid (set up in content.js) -->
-  <section class="section ig-section" id="instagram">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Instagram</p>
-          <h2>Fresh from the trail</h2>
-        </div>
-        <div class="head-side">
-          <p class="sub">Reels and stories from our trips. New ones go up on Instagram first.</p>
-          <a class="btn btn-ig" href="https://www.instagram.com/trailnama_adventures" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="fill"/></svg>Follow @trailnama_adventures</a>
-        </div>
-      </div>
-      <div class="ig-grid" id="ig-feed"></div>
-      <div class="ig-embeds" id="ig-embeds" hidden></div>
-    </div>
-  </section>
-
-  <!-- CTA BAND -->
-  <section class="band">
-    <div class="wrap band-in">
-      <div>
-        <h2>Not sure where to go?</h2>
-        <p>Tell us your dates and group size, and we will suggest a plan.</p>
-      </div>
-      <a class="btn btn-light" href="https://wa.me/918003742763?text=Hi%20Trailnama%20Adventures%2C%20I%27m%20not%20sure%20where%20to%20go.%20Can%20you%20suggest%20a%20plan%3F" target="_blank" rel="noopener">Message us on WhatsApp</a>
     </div>
   </section>
 </main>
 
 <footer class="footer">
+  <div class="foot-cta wrap">
+    <div>
+      <p class="foot-big">Ready when <em>you</em> are.</p>
+      <p class="foot-sub">Not sure where to go? Tell us your dates and group size, and we will suggest a plan.</p>
+    </div>
+    <a class="btn btn-light" href="https://wa.me/918003742763?text=Hi%20Trailnama%20Adventures%2C%20I%27d%20like%20to%20plan%20a%20trip." target="_blank" rel="noopener">Plan a trip on WhatsApp</a>
+  </div>
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <img src="../assets/logo-crop.jpeg" alt="Trailnama Adventures" width="70" height="61" loading="lazy">
@@ -421,40 +355,42 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
       </div>
     </div>
     <div>
-      <h3>Pages</h3>
+      <h3>Explore</h3>
       <ul>
-        <li><a href="../">Home</a></li>
-        <li><a href="../trips/">Upcoming trips</a></li>
+        <li><a href="../trips/">All trips</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../gallery/">Gallery</a></li>
+        <li><a href="../blog/">Blog</a></li>
         <li><a href="../about/">About us</a></li>
-        <li><a href="../contact/">Contact</a></li>
       </ul>
     </div>
     <div>
       <h3>Trips</h3>
       <ul>
-        <li><a href="../trips/#himalayan-treks">Himalayan treks</a></li>
-        <li><a href="../trips/#valley-river-journeys">Valley and river journeys</a></li>
-        <li><a href="../trips/#weekend-getaways">Weekend getaways</a></li>
-        <li><a href="../trips/#high-altitude-treks">High altitude treks</a></li>
+        <li><a href="../trips/himalayan-treks/">Himalayan treks</a></li>
+        <li><a href="../trips/valley-river-journeys/">Valley and river journeys</a></li>
+        <li><a href="../trips/weekend-getaways/">Weekend getaways</a></li>
+        <li><a href="../trips/high-altitude-treks/">High altitude treks</a></li>
       </ul>
     </div>
     <div>
-      <h3>Contact</h3>
+      <h3>Help</h3>
       <ul>
+        <li><a href="../faq/">FAQ</a></li>
+        <li><a href="../contact/">Contact</a></li>
         <li><a href="https://wa.me/918003742763" target="_blank" rel="noopener">+91 80037 42763</a></li>
         <li><a href="mailto:Trailnamaadventures@gmail.com">Trailnamaadventures@gmail.com</a></li>
-        <li><a href="https://www.instagram.com/trailnama_adventures" target="_blank" rel="noopener">@trailnama_adventures</a></li>
       </ul>
-      <a class="btn btn-sm" href="../contact/#enquiry">Enquire</a>
     </div>
   </div>
   <div class="wrap foot-bottom">
     <p>&copy; 2026 Trailnama Adventures</p>
-    <a href="#top">Back to top ↑</a>
+    <nav class="foot-legal" aria-label="Legal"><a href="../privacy/">Privacy policy</a><a href="../terms/">Terms and conditions</a></nav>
+    <a href="#top" class="to-top-link">Back to top <span class="m-arrow" aria-hidden="true">↑</span></a>
   </div>
 </footer>
 
-<!-- floating: founder + altitude (left), Instagram + WhatsApp (right) -->
+<!-- floating: founder + altitude (left), back to top + WhatsApp (right) -->
 <div class="dock">
   <button class="founder-fab" id="founder-fab" aria-expanded="false" aria-controls="founder-pop" aria-label="Meet the founder"><img src="../assets/team/founder.jpg" alt="" width="54" height="54"></button>
   <div class="altimeter" aria-hidden="true"><small>Altitude</small><span><b id="alt">0</b> m</span><em id="alt-label">Base camp</em></div>
@@ -463,10 +399,10 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
     <strong>Harsh</strong>
     <span>Founder and trekking creator</span>
     <a class="btn btn-sm" href="https://wa.me/918003742763?text=Hi%20Harsh%2C%20I%27d%20like%20to%20know%20more%20about%20your%20trips." target="_blank" rel="noopener">Chat on WhatsApp</a>
-    <a class="link" href="https://www.instagram.com/harshbackpack" target="_blank" rel="noopener">@harshbackpack</a>
+    <a class="link" href="https://www.instagram.com/harshbackpack" target="_blank" rel="noopener">Follow @harshbackpack on Instagram</a>
   </div>
 </div>
-<a class="ig-float" href="https://www.instagram.com/harshbackpack" target="_blank" rel="noopener" aria-label="Founder Harsh (@harshbackpack) on Instagram" title="@harshbackpack"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="fill"/></svg></a>
+<a class="to-top" href="#top" aria-label="Back to top"><svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/></svg><svg class="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
 <a class="wa-float" href="https://wa.me/918003742763?text=Hi%20Trailnama%20Adventures%2C%20I%27d%20like%20to%20know%20more%20about%20your%20trips." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.3 9.3 0 0 0-8 14l-1.3 4.8 4.9-1.3A9.3 9.3 0 1 0 12 2.6z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path fill="#fff" stroke="none" d="M8.6 7.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 1.8c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.3 0 .5.4.8 1 1.5 1.7 2 .5.4 1 .7 1.6.9.2.1.3 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4.1.3 0 1-.3 1.4-.4.5-1.2 1-2 1-.7 0-1.5-.2-2.9-.8-2.2-1-3.7-3.2-3.9-3.5-.2-.3-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4z"/></svg><span>Chat</span></a>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
